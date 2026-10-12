@@ -16,25 +16,26 @@ GitHub Pages 部署配置已提供，首次成功部署后可访问：[项目首
 
 提供四种阅读文件：简体 EPUB、简体 PDF、繁体 EPUB、繁体 PDF。
 
-- **独立文件下载**：[book-v1.0 Release](https://github.com/Always1010/Out_of_the_Gobi/releases/tag/book-v1.0) 已发布，四份文件可分别下载：
-  - 简体：[EPUB](https://github.com/Always1010/Out_of_the_Gobi/releases/download/book-v1.0/out-of-the-gobi-zh-Hans.epub) · [PDF](https://github.com/Always1010/Out_of_the_Gobi/releases/download/book-v1.0/out-of-the-gobi-zh-Hans.pdf)
-  - 繁体：[EPUB](https://github.com/Always1010/Out_of_the_Gobi/releases/download/book-v1.0/out-of-the-gobi-zh-Hant.epub) · [PDF](https://github.com/Always1010/Out_of_the_Gobi/releases/download/book-v1.0/out-of-the-gobi-zh-Hant.pdf)
-- **构建备份**：[已成功的 Actions 运行](https://github.com/Always1010/Out_of_the_Gobi/actions/runs/38091928739) 的 Artifacts 中保留四书及校验文件。需登录 GitHub；产物请求保留 90 天，以仓库策略为限。
-- **版本来源**：本版包含诗句逗号和原书漏句号两处最新修订。四个 Release 文件已下载校验 SHA-256，并通过正文、卷首、图片及连续页码检查；根目录四份旧成品已移除，源码与构建程序保留。
+四个下载链接随 GitHub 标记的最新 Release 更新。源码提交和附件校验值见 [最新 Release](https://github.com/Always1010/Out_of_the_Gobi/releases/latest)。
 
-后续版本使用新 `book-v*` 标签触发构建与发布；手动补发已有标签时填写 `release_tag`。详见[电子书构建与发布说明](book_reader/BUILD_EBOOKS.md)。
+- 简体：[EPUB](https://github.com/Always1010/Out_of_the_Gobi/releases/latest/download/out-of-the-gobi-zh-Hans.epub) · [PDF](https://github.com/Always1010/Out_of_the_Gobi/releases/latest/download/out-of-the-gobi-zh-Hans.pdf)
+- 繁体：[EPUB](https://github.com/Always1010/Out_of_the_Gobi/releases/latest/download/out-of-the-gobi-zh-Hant.epub) · [PDF](https://github.com/Always1010/Out_of_the_Gobi/releases/latest/download/out-of-the-gobi-zh-Hant.pdf)
+
+后续版本使用新 `book-v*` 标签触发构建与发布。发布后保留四个附件的文件名，并在 GitHub 将该版本设为 Latest。手动补发已有标签时填写 `release_tag`。历史构建记录和发布步骤见[电子书构建与发布说明](book_reader/BUILD_EBOOKS.md)。
 
 ### 文字稿与离线阅读
 
 - 直接阅读：[简体连续稿](book_reader/text/book-simplified-continuous.md) · [繁体连续稿](book_reader/text/book-traditional-continuous.md)。
 - 回查原页：[简体分页稿](book_reader/text/book-simplified.md) · [繁体分页稿](book_reader/text/book-traditional.md)，保留原扫描 PDF 页码定位。
-- 离线阅读器：按下方命令生成后，在本地打开 `book_reader/site/dist/index.html`，支持目录、全文搜索、字体与主题设置、阅读进度及图片放大。
+- 离线阅读器支持目录、全文搜索、字体与主题设置、阅读进度及图片放大。使用方式见[离线阅读器说明](book_reader/site/README.md)。
 
 ## 校对与修订说明
 
 全书文字稿已完成校对与修订，已确认的转写、繁简转换、段落结构及图注问题已修正；原书自身仍存疑的内容予以保留并另作说明。
 
-**整理版仍可能存在错字、漏字、标点、排版或图片标注偏差。**如发现问题，请在 [Issues](https://github.com/Always1010/Out_of_the_Gobi/issues) 中注明文件名、章节、问题片段和建议更正；如方便，也请附原扫描页码。
+**整理版仍可能存在错字、漏字、标点、排版或图片标注偏差。**
+
+如发现问题，请在 [Issues](https://github.com/Always1010/Out_of_the_Gobi/issues) 中注明文件名、章节、问题片段和建议更正；如方便，也请附原扫描页码。
 
 - [本次修改说明](book_reader/qa/本次修改说明.md)：修改范围、卷首恢复、页码处理及成品交付状态。
 - [原文疑点说明](book_reader/qa/原文疑点说明.md)：保留的原书疑点及处理依据。
@@ -52,16 +53,3 @@ GitHub Pages 部署配置已提供，首次成功部署后可访问：[项目首
 | `web/` | GitHub Pages 介绍首页与部署说明 |
 
 处理流程见 [book_reader/README.md](book_reader/README.md)，构建与发布见 [BUILD_EBOOKS.md](book_reader/BUILD_EBOOKS.md)，工具分类见 [脚本说明](book_reader/SCRIPTS.md)，历史采集与环境记录见 [归档说明](book_reader/archive/README.md)。
-
-## 本地重建
-
-先按[构建说明](book_reader/BUILD_EBOOKS.md#本地复现)准备 Python 环境与依赖，再在仓库根目录运行以下命令，从已校对分页稿生成连续稿和离线阅读器：
-
-```sh
-python book_reader/scripts/build_continuous_transcript.py
-python book_reader/scripts/build_reader_site.py
-```
-
-随后打开 `book_reader/site/dist/index.html`。电子书的依赖、字体准备及完整构建校验步骤见[构建说明](book_reader/BUILD_EBOOKS.md#本地复现)。
-
-原扫描文件 `走出戈壁-单伟健.pdf` 不随 Git 提交；仅从现有校订稿重建电子书和阅读器不需要该文件，阅读器仅在通过 `--source-pdf` 或 `GOBI_SOURCE_PDF` 提供原扫描时显示原页跳转。依赖、模型、下载缓存和临时文件由 `.gitignore` 排除。
